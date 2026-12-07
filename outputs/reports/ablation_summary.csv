@@ -1,0 +1,8 @@
+﻿﻿exp_id,display_name,has_ema,has_p2_spd,use_classroom_aug,params_m,precision,recall,map50,map50_95,test_precision,test_recall,test_map50,test_map50_95,train_time_sec,best_weights,smoke_test
+exp1_yolov8s,Exp-1: YOLOv8s (横向基线),False,False,False,11.17,0.8544,0.8999,0.9015,0.7128,0.8904,0.8749,0.9074,0.7237,328.5,/root/autodl-tmp/scb_yolo_project/outputs/runs/exp1_yolov8s/weights/best.pt,False
+exp2_yolo11s,Exp-2: YOLO11s (主基线),False,False,False,9.46,0.8725,0.8882,0.9085,0.7193,0.8958,0.8617,0.9182,0.7317,329.1,/root/autodl-tmp/scb_yolo_project/outputs/runs/exp2_yolo11s/weights/best.pt,False
+exp3_yolo11s_ema,Exp-3: YOLO11s + EMA,True,False,False,9.48,0.8723,0.8566,0.902,0.6981,0.8934,0.8642,0.9108,0.7075,378.8,/root/autodl-tmp/scb_yolo_project/outputs/runs/exp3_yolo11s_ema/weights/best.pt,False
+exp4_yolo11s_p2,Exp-4: YOLO11s + P2/SPD,False,True,False,10.02,0.895,0.8293,0.9023,0.6901,0.8683,0.8517,0.9058,0.7034,471.2,/root/autodl-tmp/scb_yolo_project/outputs/runs/exp4_yolo11s_p2/weights/best.pt,False
+exp5_yolo11s_ema_p2,Exp-5: YOLO11s + EMA + P2/SPD,True,True,False,10.07,0.8469,0.8758,0.8994,0.6948,0.8685,0.8481,0.908,0.7045,570.9,/root/autodl-tmp/scb_yolo_project/outputs/runs/exp5_yolo11s_ema_p2/weights/best.pt,False
+exp6_yolo11s_scb_final,Exp-6: YOLO11s-SCB (完整最终模型),True,True,True,10.07,0.882,0.8539,0.8997,0.6927,0.9084,0.8429,0.9169,0.7125,586.7,/root/autodl-tmp/scb_yolo_project/outputs/runs/exp6_yolo11s_scb_final/weights/best.pt,False
+exp7_yolo11s_ema_hr960,Exp-7: YOLO11s-EMA-HR960 (最终优胜),True,False,True,9.48,0.8967,0.8615,0.9076,0.7198,0.897,0.8478,0.915,0.7299,514.2,/root/autodl-tmp/scb_yolo_project/outputs/runs/exp7_yolo11s_ema_hr960/weights/best.pt,False

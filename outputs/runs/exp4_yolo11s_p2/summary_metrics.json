@@ -1,0 +1,33 @@
+{
+  "exp_id": "exp4_yolo11s_p2",
+  "display_name": "Exp-4: YOLO11s + P2/SPD",
+  "has_ema": false,
+  "has_p2_spd": true,
+  "use_classroom_aug": false,
+  "params_m": 10.02,
+  "precision": 0.895,
+  "recall": 0.8293,
+  "map50": 0.9023,
+  "map50_95": 0.6901,
+  "train_time_sec": 471.2,
+  "best_weights": "/root/autodl-tmp/scb_yolo_project/outputs/runs/exp4_yolo11s_p2/weights/best.pt",
+  "per_class_ap50": {
+    "hand-raising": 0.8461,
+    "reading": 0.8549,
+    "writing": 0.9459,
+    "using phone": 0.8851,
+    "bowing the head": 0.9796
+  },
+  "smoke_test": false,
+  "test_precision": 0.8683,
+  "test_recall": 0.8517,
+  "test_map50": 0.9058,
+  "test_map50_95": 0.7034,
+  "test_per_class_ap50": {
+    "hand-raising": 0.882,
+    "reading": 0.866,
+    "writing": 0.9429,
+    "using phone": 0.8438,
+    "bowing the head": 0.9946
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "exp_id": "exp2_yolo11s",
+  "display_name": "Exp-2: YOLO11s (主基线)",
+  "has_ema": false,
+  "has_p2_spd": false,
+  "use_classroom_aug": false,
+  "params_m": 9.46,
+  "precision": 0.8725,
+  "recall": 0.8882,
+  "map50": 0.9085,
+  "map50_95": 0.7193,
+  "train_time_sec": 329.1,
+  "best_weights": "/root/autodl-tmp/scb_yolo_project/outputs/runs/exp2_yolo11s/weights/best.pt",
+  "per_class_ap50": {
+    "hand-raising": 0.8595,
+    "reading": 0.8689,
+    "writing": 0.9516,
+    "using phone": 0.8842,
+    "bowing the head": 0.9782
+  },
+  "smoke_test": false,
+  "test_precision": 0.8958,
+  "test_recall": 0.8617,
+  "test_map50": 0.9182,
+  "test_map50_95": 0.7317,
+  "test_per_class_ap50": {
+    "hand-raising": 0.8707,
+    "reading": 0.8825,
+    "writing": 0.9552,
+    "using phone": 0.8927,
+    "bowing the head": 0.9899
+  }
+}

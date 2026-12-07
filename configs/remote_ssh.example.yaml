@@ -1,0 +1,26 @@
+# SSH 云端 GPU 服务器连接配置模板
+# 使用方式：复制本文件为 configs/remote_ssh.yaml 并填入真实信息（已在 .gitignore 中保护）
+
+ssh:
+  host: "connect.westb.seetacloud.com"   # AutoDL 或其他 SSH 服务器主机地址
+  port: 22222                             # SSH 端口号
+  username: "root"                        # 用户名
+  auth_mode: "password"                   # password 或 key
+  password: ""                            # auth_mode=password 时填写，或改用环境变量 SCB_SSH_PASSWORD
+  key_path: ""                            # auth_mode=key 时填写私钥路径，例如 C:/Users/你的用户名/.ssh/id_rsa
+  remote_project_dir: "/root/autodl-tmp/scb_yolo_project"
+
+training:
+  python_bin: "python"                    # 远程 Python 解释器路径（如 /root/miniconda3/bin/python）
+  epochs: 100
+  batch: 16
+  imgsz: 640
+  device: "0"
+  experiments:
+    - exp1_yolov8s
+    - exp2_yolo11s
+    - exp3_yolo11s_ema
+    - exp4_yolo11s_p2
+    - exp5_yolo11s_ema_p2
+    - exp6_yolo11s_scb_final
+  upload_dataset: true                    # 若已在云端直接从百度网盘拉取数据，可改为 false

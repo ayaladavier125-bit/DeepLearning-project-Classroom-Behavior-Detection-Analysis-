@@ -1,0 +1,32 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# 敏感凭证与本地 SSH 配置（严禁提交）
+configs/remote_ssh.yaml
+*.pem
+*.ppk
+id_rsa*
+
+# 大体积原始数据集、训练中间权重与视频产物
+data/raw/
+data/processed/
+outputs/runs/*/weights/
+outputs/smoke_runs/
+outputs/videos/
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.mp4
+*.avi
+
+# IDE 与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

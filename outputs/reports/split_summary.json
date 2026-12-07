@@ -1,0 +1,41 @@
+{
+  "train": {
+    "images": 533,
+    "scene_groups": 107,
+    "boxes": 15510,
+    "class_counts": {
+      "hand-raising": 6,
+      "reading": 6180,
+      "writing": 2303,
+      "using phone": 5462,
+      "bowing the head": 759,
+      "leaning over the table": 800
+    }
+  },
+  "val": {
+    "images": 69,
+    "scene_groups": 14,
+    "boxes": 2152,
+    "class_counts": {
+      "hand-raising": 0,
+      "reading": 815,
+      "writing": 359,
+      "using phone": 783,
+      "bowing the head": 85,
+      "leaning over the table": 110
+    }
+  },
+  "test": {
+    "images": 69,
+    "scene_groups": 14,
+    "boxes": 2104,
+    "class_counts": {
+      "hand-raising": 0,
+      "reading": 829,
+      "writing": 322,
+      "using phone": 731,
+      "bowing the head": 103,
+      "leaning over the table": 119
+    }
+  }
+}

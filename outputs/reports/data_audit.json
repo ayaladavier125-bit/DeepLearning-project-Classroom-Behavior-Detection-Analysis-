@@ -1,0 +1,28 @@
+{
+  "total_images_scanned": 671,
+  "valid_samples": 671,
+  "corrupted_images": 0,
+  "missing_labels": 0,
+  "invalid_boxes_removed": 0,
+  "empty_label_images": 0,
+  "total_valid_boxes": 19766,
+  "class_counts": {
+    "hand-raising": 6,
+    "reading": 7824,
+    "writing": 2984,
+    "using phone": 6976,
+    "bowing the head": 947,
+    "leaning over the table": 1029
+  },
+  "scale_counts": {
+    "small (<32²)": 3825,
+    "medium (32²~96²)": 15396,
+    "large (>96²)": 545
+  },
+  "scale_ratios": {
+    "small (<32²)": 19.35,
+    "medium (32²~96²)": 77.89,
+    "large (>96²)": 2.76
+  },
+  "avg_boxes_per_image": 29.46
+}

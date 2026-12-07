@@ -1,0 +1,63 @@
+# 课堂行为专注度量化模型配置文件（SCB3-U 6 类行为体系 · 面向真实高校课堂标定）
+dataset: SCB3-U
+ema_alpha: 0.20              # 时序平滑系数（兼容历史调用）
+min_confidence: 0.25         # 参与专注度统计的最低检测置信度阈值
+sliding_window_sec: 30.0     # 滑动统计时间窗（秒）
+alert_duration_sec: 10.0     # 持续分心预警阈值（秒）
+alert_grace_sec: 1.5         # 瞬时漏检宽限时长（秒）
+
+# 课堂专注度等级划分阈值（0~100 分，结合真实高校课堂分布标定）
+levels:
+  high_min: 75.0             # >= 75 高度专注
+  medium_min: 55.0           # 55~74.9 一般专注；< 55 低专注
+
+# 各类行为专注度分值、极性与可视化语义配色
+behaviors:
+  hand-raising:
+    id: 0
+    zh_name: "举手"
+    score: 1.00
+    polarity: "positive"
+    is_distracted: false
+    color_hex: "#10B981"     # 翠绿
+    description: "主动课堂互动，专注度最高"
+  writing:
+    id: 2
+    zh_name: "书写"
+    score: 0.98
+    polarity: "positive"
+    is_distracted: false
+    color_hex: "#06B6D4"     # 亮青
+    description: "记笔记或课堂练习，深度投入"
+  reading:
+    id: 1
+    zh_name: "阅读"
+    score: 0.95
+    polarity: "positive"
+    is_distracted: false
+    color_hex: "#38BDF8"     # 天蓝
+    description: "阅读教材讲义或听讲，稳定专注"
+  bowing the head:
+    id: 4
+    zh_name: "低头"
+    score: 0.55
+    polarity: "neutral"
+    is_distracted: false
+    color_hex: "#F59E0B"     # 琥珀黄
+    description: "存在看讲义与短暂走神的视觉歧义，赋中性分值"
+  leaning over the table:
+    id: 5
+    zh_name: "趴桌"
+    score: 0.22
+    polarity: "negative"
+    is_distracted: true
+    color_hex: "#F97316"     # 亮橙
+    description: "明显倦怠或瞌睡状态"
+  using phone:
+    id: 3
+    zh_name: "玩手机"
+    score: 0.15
+    polarity: "negative"
+    is_distracted: true
+    color_hex: "#EF4444"     # 珊瑚红
+    description: "明确与课堂无关的强分心行为"
