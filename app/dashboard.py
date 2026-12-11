@@ -46,7 +46,7 @@ from app.components import (
 )
 from app.styles import inject_custom_css
 from src.analytics.concentration import ConcentrationAnalyzer, DetectionItem
-from src.analytics.video_pipeline import extract_detections_from_result
+from src.analytics.video_pipeline import extract_detections_from_result, filter_podium_roi
 from src.analytics.visualizer import ClassroomVisualizer
 from src.data.ingest import IMAGE_EXTENSIONS, SCB3U_CLASSES, SCB3U_ZH_NAMES
 from src.models.registry import register_custom_modules
@@ -178,12 +178,18 @@ def load_ground_truth_detections_for_demo(image_path: Path, img_shape: Tuple[int
 
 
 def init_session_state() -> None:
-    """初始化全局状态（推理阈值、6 类行为专注度权重与等级阈值）。"""
+    """初始化全局状态（推理分辨率、阈值、6 类行为权重与等级阈值）。"""
     default_analyzer = ConcentrationAnalyzer()
     if "conf_thresh" not in st.session_state:
-        st.session_state["conf_thresh"] = 0.35
+        st.session_state["conf_thresh"] = 0.26
     if "iou_thresh" not in st.session_state:
-        st.session_state["iou_thresh"] = 0.45
+        st.session_state["iou_thresh"] = 0.60
+    if "agnostic_iou" not in st.session_state:
+        st.session_state["agnostic_iou"] = 0.65
+    if "infer_imgsz" not in st.session_state:
+        st.session_state["infer_imgsz"] = 960
+    if "filter_podium" not in st.session_state:
+        st.session_state["filter_podium"] = True
     if "high_min" not in st.session_state:
         st.session_state["high_min"] = float(default_analyzer.high_min)
     if "medium_min" not in st.session_state:
@@ -233,15 +239,17 @@ def render_image_studio(selected_weight: Optional[Path]) -> None:
         st.info("请上传一张课堂场景图像，或先准备测试集样例。")
         return
 
-    col_opt1, col_opt2, col_opt3, col_opt4 = st.columns(4)
+    col_opt1, col_opt2, col_opt3, col_opt4, col_opt5 = st.columns(5)
     with col_opt1:
-        show_labels = st.toggle("显示行为文字标签", value=True)
+        show_labels = st.toggle("显示行为标签", value=True)
     with col_opt2:
-        show_conf = st.toggle("显示置信度百分比", value=False)
+        show_conf = st.toggle("显示置信度", value=False)
     with col_opt3:
-        show_hud = st.toggle("叠加右上角 HUD 面板", value=True)
+        show_hud = st.toggle("右上角 HUD", value=True)
     with col_opt4:
-        use_gt_fallback = st.toggle("无检测时回退标注预览", value=True)
+        st.session_state["filter_podium"] = st.toggle("屏蔽讲台教师区", value=st.session_state["filter_podium"])
+    with col_opt5:
+        use_gt_fallback = st.toggle("无检测回退预览", value=True)
 
     analyzer = build_analyzer()
     visualizer = ClassroomVisualizer(analyzer)
@@ -251,19 +259,23 @@ def render_image_studio(selected_weight: Optional[Path]) -> None:
     infer_note = ""
     if selected_weight is not None:
         model = load_yolo_model(str(selected_weight))
+        infer_imgsz = int(st.session_state["infer_imgsz"])
         res = model.predict(
             img_bgr,
+            imgsz=infer_imgsz,
             conf=st.session_state["conf_thresh"],
             iou=st.session_state["iou_thresh"],
-            agnostic_nms=True,
+            agnostic_nms=False,
             verbose=False,
         )[0]
         detections = extract_detections_from_result(
             res,
             getattr(res, "names", SCB3U_CLASSES),
-            agnostic_iou=st.session_state["iou_thresh"],
+            agnostic_iou=st.session_state["agnostic_iou"],
         )
-        infer_note = f"模型实测推理 ({selected_weight.name})"
+        if st.session_state["filter_podium"]:
+            detections = filter_podium_roi(detections, img_bgr.shape[:2])
+        infer_note = f"实测推理 ({selected_weight.name} @ {infer_imgsz})"
 
     if not detections and use_gt_fallback and source_path is not None:
         detections = load_ground_truth_detections_for_demo(source_path, img_bgr.shape[:2])
@@ -374,8 +386,9 @@ def render_weight_lab() -> None:
     col1, col2 = st.columns(2)
     with col1:
         st.markdown('<div class="glass-panel"><b>1. YOLO 检测阈值与专注度等级标定</b></div>', unsafe_allow_html=True)
-        st.session_state["conf_thresh"] = st.slider("检测置信度阈值 (Confidence)", 0.10, 0.85, st.session_state["conf_thresh"], 0.05)
-        st.session_state["iou_thresh"] = st.slider("NMS IoU 阈值", 0.20, 0.80, st.session_state["iou_thresh"], 0.05)
+        st.session_state["conf_thresh"] = st.slider("检测置信度阈值 (Confidence)", 0.10, 0.85, st.session_state["conf_thresh"], 0.02)
+        st.session_state["iou_thresh"] = st.slider("同类 NMS IoU 阈值", 0.20, 0.85, st.session_state["iou_thresh"], 0.05)
+        st.session_state["agnostic_iou"] = st.slider("跨类别去重 IoU 阈值（越高越保留邻座）", 0.30, 0.90, st.session_state["agnostic_iou"], 0.05)
         st.session_state["high_min"] = st.slider("高度专注下限阈值（分）", 65.0, 90.0, float(st.session_state["high_min"]), 1.0)
         st.session_state["medium_min"] = st.slider("一般专注下限阈值（分）", 35.0, min(70.0, float(st.session_state["high_min"]) - 5.0), float(st.session_state["medium_min"]), 1.0)
 

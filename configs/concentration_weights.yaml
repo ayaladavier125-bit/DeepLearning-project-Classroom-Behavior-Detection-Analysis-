@@ -1,7 +1,7 @@
 # 课堂行为专注度量化模型配置文件（SCB3-U 6 类行为体系 · 面向真实高校课堂标定）
 dataset: SCB3-U
 ema_alpha: 0.20              # 时序平滑系数（兼容历史调用）
-min_confidence: 0.25         # 参与专注度统计的最低检测置信度阈值
+min_confidence: 0.26         # 参与专注度统计的最低检测置信度阈值
 sliding_window_sec: 30.0     # 滑动统计时间窗（秒）
 alert_duration_sec: 10.0     # 持续分心预警阈值（秒）
 alert_grace_sec: 1.5         # 瞬时漏检宽限时长（秒）

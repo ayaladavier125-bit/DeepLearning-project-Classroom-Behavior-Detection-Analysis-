@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from src.analytics.concentration import ConcentrationAnalyzer, DetectionItem
+from src.analytics.video_pipeline import apply_class_agnostic_nms, filter_podium_roi
 from src.analytics.visualizer import ClassroomVisualizer
 
 
@@ -88,3 +89,21 @@ def test_continuous_distraction_alert_and_visualizer() -> None:
     rendered = visualizer.render_frame(dummy_bgr, [_det("using phone", 0.92, tid=7, cid=3)], last_res)
     assert rendered.shape == dummy_bgr.shape
     assert rendered.dtype == np.uint8
+
+
+def test_podium_roi_filter_and_agnostic_nms() -> None:
+    """验证讲台教师 ROI 屏蔽与跨类别 NMS 阈值行为准确无误伤。"""
+    student_right = DetectionItem(1, "reading", 0.85, (1450.0, 170.0, 1550.0, 260.0))  # 右上排学生 cy=0.20
+    teacher_podium = DetectionItem(2, "writing", 0.88, (1610.0, 430.0, 1840.0, 745.0))  # 右下讲台教师 cy=0.54
+    filtered = filter_podium_roi([student_right, teacher_podium], img_shape=(1080, 1920))
+    assert len(filtered) == 1
+    assert filtered[0].class_name == "reading"
+
+    # 同位置高重合跨类别框去重，邻座适度重合框保留
+    dup_a = DetectionItem(1, "reading", 0.82, (100.0, 100.0, 200.0, 220.0))
+    dup_b = DetectionItem(2, "writing", 0.55, (102.0, 102.0, 202.0, 222.0))
+    neighbor = DetectionItem(1, "reading", 0.78, (150.0, 100.0, 250.0, 220.0))  # 与 dup_a IoU=0.33
+    kept = apply_class_agnostic_nms([dup_a, dup_b, neighbor], iou_threshold=0.65)
+    assert len(kept) == 2
+    assert kept[0].confidence == 0.82
+    assert kept[1].confidence == 0.78

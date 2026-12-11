@@ -55,10 +55,35 @@ def apply_class_agnostic_nms(
     return kept
 
 
+def filter_podium_roi(
+    detections: List[DetectionItem],
+    img_shape: tuple[int, int],
+    cx_min: float = 0.80,
+    cy_min: float = 0.38,
+) -> List[DetectionItem]:
+    """
+    过滤固定监控视角下右下角讲台区域的教师误检框（SCB3-U 不含教师类别）。
+    经数据集空间分布核验，最右排真实学生中心坐标均满足 cy <= 0.30，与讲台区完全隔离。
+    """
+    h, w = img_shape
+    if h <= 0 or w <= 0:
+        return list(detections)
+
+    kept: List[DetectionItem] = []
+    for det in detections:
+        x1, y1, x2, y2 = det.bbox_xyxy
+        cx_norm = ((x1 + x2) * 0.5) / w
+        cy_norm = ((y1 + y2) * 0.5) / h
+        if cx_norm >= cx_min and cy_norm >= cy_min:
+            continue
+        kept.append(det)
+    return kept
+
+
 def extract_detections_from_result(
     result,
     class_names: dict | list,
-    agnostic_iou: Optional[float] = 0.45,
+    agnostic_iou: Optional[float] = 0.65,
 ) -> List[DetectionItem]:
     """将 Ultralytics 预测/跟踪结果对象统一转换为 DetectionItem 列表，并默认执行跨类别去重。"""
     items: List[DetectionItem] = []

@@ -32,7 +32,7 @@ class ExportBenchmarkResult:
 def export_to_onnx_and_benchmark(
     weights_path: Path,
     output_dir: Optional[Path] = None,
-    imgsz: int = 640,
+    imgsz: int = 960,
     warmup_runs: int = 3,
     bench_runs: int = 12,
 ) -> ExportBenchmarkResult:
