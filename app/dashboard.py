@@ -91,6 +91,7 @@ def discover_sample_images() -> List[Path]:
         PROJECT_ROOT / "data/processed/images/test",
         PROJECT_ROOT / "data/processed/images/val",
         PROJECT_ROOT / "data/raw/normalized/images",
+        PROJECT_ROOT / "assets/samples/images",
     ]
     all_imgs: List[Path] = []
     for d in sample_dirs:
