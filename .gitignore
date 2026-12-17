@@ -25,8 +25,9 @@ outputs/videos/
 *.mp4
 *.avi
 
-# IDE 与系统文件
+# IDE、Office 临时锁文件与系统文件
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+~$*
